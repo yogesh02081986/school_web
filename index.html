@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nature Landing</title>
+  <style>
+    :root {
+      --bg-deep: #0d4f47;
+      --bg-mid: #14695f;
+      --bg-soft: #2f8f79;
+      --cream: #f3e8db;
+      --sand: #e4bb97;
+      --brown: #835742;
+      --card-green: #1f6f62;
+      --card-green-2: #19574d;
+      --tile-shadow: 0 16px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 90% 20%, rgba(98, 64, 49, .7), transparent 35%),
+        radial-gradient(circle at 15% 90%, rgba(102, 76, 56, .5), transparent 45%),
+        linear-gradient(160deg, #0f645a 0%, #0a4f48 55%, #08453f 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 30px 18px 44px;
+    }
+
+    .page { width: min(1120px, 100%); }
+
+    .hero {
+      position: relative;
+      min-height: 520px;
+      border-radius: 20px;
+      overflow: hidden;
+      background:
+        linear-gradient(140deg, #2ea184 0%, #1f7c68 50%, rgba(133, 87, 66, .95) 50.5%, #4d3227 100%);
+      box-shadow: 0 24px 40px rgba(0,0,0,.45);
+      padding: 86px 76px;
+      isolation: isolate;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 100% 0;
+      filter: drop-shadow(0 8px 8px rgba(0,0,0,.35));
+      z-index: -1;
+      opacity: .9;
+    }
+
+    .hero::before {
+      width: 210px;
+      height: 120px;
+      background: linear-gradient(160deg, #9fb77f, #52704e);
+      top: 40px;
+      left: 42%;
+      transform: rotate(-10deg);
+    }
+
+    .hero::after {
+      width: 340px;
+      height: 200px;
+      background: linear-gradient(160deg, #8d6f57, #4d392f);
+      right: -26px;
+      bottom: 25px;
+      transform: rotate(-12deg);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 4.8vw, 4rem);
+      line-height: 0.96;
+      letter-spacing: .4px;
+      max-width: 460px;
+      color: #f4eadf;
+      text-shadow: 0 4px 18px rgba(0,0,0,.35);
+    }
+
+    .hero p {
+      max-width: 440px;
+      margin: 24px 0 38px;
+      line-height: 1.72;
+      color: rgba(238, 228, 217, .9);
+      font-size: 0.97rem;
+    }
+
+    .cta {
+      border: 0;
+      background: linear-gradient(170deg, #f4c7a3, #ddb08d);
+      color: #48372a;
+      padding: 17px 44px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      letter-spacing: .3px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.28), inset 0 2px 4px rgba(255,255,255,.45);
+      cursor: pointer;
+    }
+
+    .features {
+      margin-top: 36px;
+      border-radius: 28px;
+      padding: 36px 28px;
+      background: linear-gradient(145deg, rgba(39,122,106,.94), rgba(25,75,67,.96));
+      box-shadow: var(--tile-shadow);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .feature { text-align: center; padding: 10px 12px; }
+
+    .icon-circle {
+      width: 78px;
+      aspect-ratio: 1;
+      margin: 0 auto 16px;
+      border-radius: 999px;
+      border: 2px solid rgba(230, 228, 222, .7);
+      display: grid;
+      place-items: center;
+      color: #f0eee8;
+      font-size: 1.65rem;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.15);
+    }
+
+    .feature h3 { margin: 4px 0 10px; font-size: 1.08rem; }
+    .feature p {
+      margin: 0;
+      font-size: .8rem;
+      line-height: 1.6;
+      color: rgba(232, 232, 225, .8);
+    }
+
+    .tiles {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .tile {
+      border-radius: 26px;
+      min-height: 235px;
+      padding: 30px;
+      box-shadow: var(--tile-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tile::before {
+      content: "";
+      width: 82px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      position: absolute;
+      top: 26px;
+      left: 28px;
+      box-shadow: 13px 14px 20px rgba(0,0,0,.34);
+    }
+
+    .tile h4 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: #f3eee5;
+    }
+
+    .tile p {
+      margin: 0;
+      font-size: .82rem;
+      line-height: 1.62;
+      color: rgba(241, 235, 226, .78);
+    }
+
+    .tile.green {
+      background: linear-gradient(145deg, #6ea35d, #477e45);
+    }
+
+    .tile.green::before {
+      background: radial-gradient(circle at 30% 25%, #d5ecbc, #74965c 76%);
+    }
+
+    .tile.brown {
+      background: linear-gradient(145deg, #754834, #4a2e24);
+    }
+
+    .tile.brown::before {
+      background: radial-gradient(circle at 30% 25%, #c8d0cc, #405663 76%);
+    }
+
+    .tile.sand {
+      background: linear-gradient(145deg, #bc8b67, #8d5f45);
+    }
+
+    .tile.sand::before {
+      background: radial-gradient(circle at 30% 25%, #ffe5a8, #86612e 75%);
+    }
+
+    .tile.photo {
+      background:
+        linear-gradient(to top, rgba(26, 35, 23, .5), rgba(40, 45, 33, .08)),
+        radial-gradient(circle at 80% 20%, rgba(255, 225, 136, .45), transparent 35%),
+        linear-gradient(135deg, #44683b 0%, #25472f 40%, #8f652f 95%);
+    }
+
+    .tile.photo::before {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 10px 4px;
+      color: rgba(239, 233, 223, .9);
+      letter-spacing: .1em;
+    }
+
+    @media (max-width: 980px) {
+      .hero { padding: 68px 38px; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      body { padding: 18px 10px 24px; }
+      .hero { min-height: 420px; padding: 56px 24px; }
+      .features { grid-template-columns: 1fr; }
+      .tiles { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>Rennale<br/>Renuelly</h1>
+      <p>
+        Lorem iepms.ram ianr centevacior amernicf ent, enum
+        seenbasten osins tioge wuct oaf manidjttreot on ceno!
+        ceasnbdeu: untn melusitoyte stonine entdor etnu
+        vratin corezsudne test finiaton disclstc beofngt
+        vnzacit eobltonbo ecaum.
+      </p>
+      <button class="cta">Heses Roge</button>
+    </section>
+
+    <section class="features">
+      <article class="feature">
+        <div class="icon-circle">◌</div>
+        <h3>Eaetgar Is</h3>
+        <p>
+          Garelesedpsfas otenmecodadryga on
+          euteniqehawo nene poomangor he.
+        </p>
+      </article>
+      <article class="feature">
+        <div class="icon-circle">▦</div>
+        <h3>Narcomersi</h3>
+        <p>
+          Eripiisigly our atalelruntg odetebvity
+          darotainneioosonq nsecdeodnifors.
+        </p>
+      </article>
+      <article class="feature">
+        <div class="icon-circle">⚗</div>
+        <h3>Cleorews</h3>
+        <p>
+          Otthsoosigemampoonot iv reeted div
+          seli nmonoe ninsynou iuauoaetneys.
+        </p>
+      </article>
+      <article class="feature">
+        <div class="icon-circle">⌁</div>
+        <h3>Weohe slaosacion</h3>
+        <p>
+          Lenvenrethed reneu miononme nitto
+          stoceasapa toi soaneoor erovsestons.
+        </p>
+      </article>
+    </section>
+
+    <section class="tiles">
+      <article class="tile green">
+        <h4>Siare Seador</h4>
+        <p>evri sesa mlyecfasons grois poersniong teacoeset peovfiadn.</p>
+      </article>
+      <article class="tile brown">
+        <h4>Teovnt</h4>
+        <p>Lunosat ryattereonm etlabisvorrnudoon b hnoorp ampudonot.</p>
+      </article>
+      <article class="tile sand">
+        <h4>VOUSEHUTERCS</h4>
+        <p>Utderfdu p velleres ropobimna meduorot pendoocondoo.</p>
+      </article>
+      <article class="tile photo">
+      </article>
+      <article class="tile brown">
+        <h4>Esoef Fias te</h4>
+        <p>Over bsoocam eon ccen wece fecting diines oic et eebaeotet.</p>
+      </article>
+      <article class="tile sand">
+        <h4>Blisstdare</h4>
+        <p>Yfulaereesas a teylweenes as f freceognmgenfyevll seens.</p>
+      </article>
+    </section>
+
+    <footer>Pestres 1</footer>
+  </main>
+</body>
+</html>
